@@ -9,6 +9,8 @@ Own the change through a green, review-ready PR. Completion is the merge-ready P
 
 ## 1. Take ownership of linked work
 
+Read each linked GitHub issue with `gh issue view <number> --json title,body,labels,state,comments`.
+
 For every linked ticket or work item, record ownership before implementation: Use the tracker's assignee field to assign the item to the currently authenticated user. If assignment is unavailable, use the tracker's explicit ownership or in-progress mechanism.
 
 ## 2. Establish the contract
