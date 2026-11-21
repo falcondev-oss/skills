@@ -1,6 +1,6 @@
 ---
 name: implement-pr
-description: Deliver a change as a green, merge-ready pull request. Use when the user says "implement" about an issue URL, a file path, or a change discussed earlier in the conversation, or asks for a change to be "merge ready".
+description: Deliver a change as a green, merge-ready pull request. Use when the user says "implement" about an issue URL, a file path, or a change discussed earlier in the conversation, asks for a change to be "merge ready", or says "full send" (which also squash merges the PR).
 ---
 
 # Implement PR
@@ -69,3 +69,11 @@ Commit the complete change, push it, and use the `$file-pr` skill to open the PR
 Use the `$babysit-pr` skill until required CI and review automation are green. It addresses review feedback; re-run the evidence each fix affects.
 
 Finish only when the PR is merge-ready or an external blocker remains, and print the PR URL.
+
+**Full send.** Only when the user triggered this skill with "full send", squash merge the PR (`gh pr merge --squash`) once all of these hold on the latest commit:
+
+- every PR check is green, required or not
+- no review thread is unresolved and no review requests changes
+- every review-agent finding in the contract file has a verdict
+
+When the merge fails (branch protection, a merge queue, a missing approval), report why and leave the PR open.
