@@ -12,6 +12,7 @@ npx skills@latest add falcondev-oss/skills -g
 
 | Skill | What it does |
 |---|---|
+| [`council`](skills/council/SKILL.md) | Runs each review or subagent dispatch once per council member (Opus 5.5, GPT 6.1 Sol, Gemini 4 Neon), merges their findings, and verifies each one. Pair it with `implement-pr`: "make this merge ready and use the council for review". Based on [t3dotgg/tstack](https://github.com/t3dotgg/tstack/blob/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/council/SKILL.md). |
 | [`conventional-commits`](skills/conventional-commits/SKILL.md) | Formats commit messages, branch names, PR titles, and issue titles to the [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) spec. Splits oversized diffs into atomic commits and verifies every message against the spec before it lands. |
 | [`implement-pr`](skills/implement-pr/SKILL.md) | Implements a change, reviews and verifies it, opens a pull request, then monitors CI and review feedback until the PR is merge-ready. |
 | [`review-local-changes`](skills/review-local-changes/SKILL.md) | Cold-reviews the local changes with `code-review`, `simplicity-review` and `bug-review`, fixes valid findings, and reports the summary and every finding to the user. |
