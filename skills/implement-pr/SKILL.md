@@ -53,8 +53,8 @@ Hand each reviewer the file path and both SHAs. Leave the checkout untouched (no
 
 **Depth.** Size the review diff with `git diff --shortstat` on the same range and pathspecs:
 
-- **Light:** under about 50 changed lines that delete, rename, or adjust config, copy or docs without adding behavior. Run `$bug-review` alone.
-- **Full:** everything else, and any diff touching auth, permissions, money, persisted data or migrations, concurrency, or a public interface, whatever its size. Run `$bug-review`, `$spec-review` and `$simplicity-review`.
+- **Light:** under about 50 changed lines that change no behavior and no schema: dead code, renames, config, copy or docs. Run `$bug-review` alone.
+- **Full:** everything else. A behavior change, a schema change or a migration is Full at any size, as is any diff touching auth, permissions, money, persisted data, concurrency, or a public interface. Run `$bug-review`, `$spec-review` and `$simplicity-review`.
 
 Treat findings as hypotheses:
 
