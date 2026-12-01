@@ -12,7 +12,7 @@ The council replaces one subagent with one delegate per member. The task, its br
 Unless the user names other members:
 
 - Opus 5.5, medium reasoning effort
-- GPT 6.1 Sol, medium reasoning effort
+- GPT 6.1 Sol, xhigh reasoning effort
 - Gemini 4 Neon, medium reasoning effort
 
 ## Dispatch
