@@ -15,13 +15,14 @@ For every linked ticket or work item, record ownership before implementation: Us
 
 ## 2. Establish the contract
 
-Run `git fetch origin <base-branch>` so planning starts from the current base. Read the request, linked tickets or spec, repository instructions, and relevant code before editing. Write a short working contract and a task checklist to a git-ignored file (`.claude/tasks.md` when `git check-ignore -q .claude/tasks.md`, run as its own command, exits 0). Tick items off and add new ones as you find them; after compaction, re-read the file instead of the summary. When the code already exists (invoked after an iteration loop), write the contract from the existing diff. The contract has five parts:
+Run `git fetch origin <base-branch>` so planning starts from the current base. Read the request, linked tickets or spec, repository instructions, and relevant code before editing. Write a short working contract and a task checklist to a git-ignored file (`.claude/tasks.md` when `git check-ignore -q .claude/tasks.md`, run as its own command, exits 0). Tick items off and add new ones as you find them; after compaction, re-read the file instead of the summary. When the code already exists (invoked after an iteration loop), write the contract from the existing diff. The contract has six parts:
 
 - **Outcome:** observable behavior that must exist.
 - **Preserve:** behavior and interfaces that must stay unchanged. For performance-motivated work, include performance.
 - **Scope:** files, packages, and systems the request permits changing.
 - **Evidence:** focused checks that prove the outcome and preserved behavior, including a benchmark for performance-motivated work.
 - **Stop:** the PR, required CI, and requested review state that define completion.
+- **Decisions:** each choice the user makes during the work, quoted.
 
 Resolve repository and external facts by inspection or a cheap experiment. Choose defaults that follow existing patterns.
 
@@ -41,7 +42,7 @@ Before review, run the affected package's complete test, typecheck, lint, and bu
 
 ## 5. Review cold
 
-Review spend scales with the diff. Every reviewer is a fresh background subagent that gets the review diff, the contract file path, and only what its axis needs; `$spec-review` also gets the linked tickets. Each subagent's completion notification is your wake signal.
+Review spend scales with the diff. Every reviewer is a fresh background subagent that gets the review diff, the contract file path, and only what its axis needs; `$spec-review` also gets the linked tickets, or the user's request verbatim when there is none. A brief states what changed and why. Your own judgement of the change stays out of it, apart from prior verdicts in a re-check. Each subagent's completion notification is your wake signal.
 
 **Pinned diff.** Commit the change and run `git fetch origin <base-branch>` again: a worktree's local base branch lags the remote and pulls unrelated commits into the diff. Pin both ends (`<base-sha>` is `git merge-base origin/<base-branch> HEAD`, `<head-sha>` is `git rev-parse HEAD`) and write the review diff once. The pathspecs drop lockfiles; add the repo's generated paths, or mark them `-diff` in `.gitattributes`:
 
@@ -58,7 +59,7 @@ Hand each reviewer the file path and both SHAs. Leave the checkout untouched (no
 
 Treat findings as hypotheses:
 
-1. Verify each finding against the contract and current code.
+1. Verify each finding against the contract and current code. A finding that names something the reviewer could not check is a task: check it, then give the verdict.
 2. Fix every valid, in-scope finding. Out of scope applies only to code the diff leaves untouched; a defect in lines the diff adds is in scope.
 3. Record false positives and out-of-scope findings, leaving the change as it stands.
 4. Re-run the checks your fixes touched.
