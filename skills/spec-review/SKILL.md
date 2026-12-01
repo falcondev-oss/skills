@@ -21,4 +21,6 @@ For each finding:
 
 Mark every finding that depends on reading an ambiguous requirement, and give the reading you used. If the diff meets every requirement, say so in one line.
 
-Completion: every requirement in the contract and tickets checked against the diff, every changed hunk traced to a requirement or reported as unrequested, every finding carrying all three parts, under 400 words.
+Leave the checkout as you found it: someone else is building in it. Read other revisions with `git show <sha>:<path>` and keep the checked-out branch, index and stash as they are.
+
+Completion: every requirement in the contract and tickets checked against the diff, every changed hunk traced to a requirement or reported as unrequested, every finding carrying all three parts, under 400 words, and `git status` matches what it showed when you started.

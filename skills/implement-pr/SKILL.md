@@ -41,11 +41,17 @@ Before review, run the affected package's complete test, typecheck, lint, and bu
 
 ## 5. Review cold
 
-Review spend scales with the diff. Every reviewer is a fresh background subagent that gets the diff command, the contract file path, and only what its axis needs; `$spec-review` also gets the linked tickets. Each subagent's completion notification is your wake signal.
+Review spend scales with the diff. Every reviewer is a fresh background subagent that gets the review diff, the contract file path, and only what its axis needs; `$spec-review` also gets the linked tickets. Each subagent's completion notification is your wake signal.
 
-**Base.** Run `git fetch origin <base-branch>` again and diff against `origin/<base-branch>`. A worktree's local base branch lags the remote and pulls unrelated commits into the diff. The review diff is `git diff origin/<base-branch>...HEAD`.
+**Pinned diff.** Commit the change and run `git fetch origin <base-branch>` again: a worktree's local base branch lags the remote and pulls unrelated commits into the diff. Pin both ends (`<base-sha>` is `git merge-base origin/<base-branch> HEAD`, `<head-sha>` is `git rev-parse HEAD`) and write the review diff once. The pathspecs drop lockfiles; add the repo's generated paths, or mark them `-diff` in `.gitattributes`:
 
-**Depth.** Size the diff with `git diff --shortstat origin/<base-branch>...HEAD`:
+```sh
+git diff <base-sha>..<head-sha> -- . ':(exclude,glob)**/*.lock' ':(exclude,glob)**/*-lock.*' > "${TMPDIR:-/tmp}/review-<head-sha>.diff"
+```
+
+Hand each reviewer the file path and both SHAs. Leave the checkout untouched (no edits, commits or checkouts) until every reviewer of the round has reported: they read its files.
+
+**Depth.** Size the review diff with `git diff --shortstat` on the same range and pathspecs:
 
 - **Light:** under about 50 changed lines that delete, rename, or adjust config, copy or docs without adding behavior. Run `$bug-review` alone.
 - **Full:** everything else, and any diff touching auth, permissions, money, persisted data or migrations, concurrency, or a public interface, whatever its size. Run `$bug-review`, `$spec-review` and `$simplicity-review`.
@@ -56,7 +62,7 @@ Treat findings as hypotheses:
 2. Fix every valid, in-scope finding. Out of scope applies only to code the diff leaves untouched; a defect in lines the diff adds is in scope.
 3. Record false positives and out-of-scope findings, leaving the change as it stands.
 4. Re-run the checks your fixes touched.
-5. Re-dispatch only the reviewers whose findings drove a fix, handing each the fix hunks (`git diff <reviewed-sha>..HEAD`) and its prior findings with your verdicts. Repeat until a round raises nothing new, within each reviewer's round cap.
+5. Re-dispatch only the reviewers whose findings drove a fix, handing each the fix hunks (`git diff <reviewed-sha>..<new-head-sha>`, pinned and left untouched like the first round) and its prior findings with your verdicts. Repeat until a round raises nothing new, within each reviewer's round cap.
 
 **Round caps.** `$bug-review` and `$spec-review`: 3 rounds, or 5 while a security finding (auth, permissions, data exposure, injection) drives the fix. `$simplicity-review`: 1 round.
 

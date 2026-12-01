@@ -17,6 +17,6 @@ For each issue:
 
 Mark every issue you suspect but couldn't confirm, and say where you looked. If nothing blocks merging, say so in one line.
 
-Leave the working tree as you found it: someone else is building in it. Write any repro or demo test outside the repo (under `$TMPDIR`), or delete it before reporting. The report carries the test sketch.
+Leave the checkout as you found it: someone else is building in it. Read other revisions with `git show <sha>:<path>` and keep the checked-out branch, index and stash as they are. Write any repro or demo test under `${TMPDIR:-/tmp}`, outside the repo. The report carries the test sketch.
 
 Completion: every changed hunk read, every reported issue carries all three parts, and `git status` matches what it showed when you started.

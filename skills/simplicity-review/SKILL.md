@@ -33,7 +33,7 @@ Tests are code: cut a test that repeats another (name the test that already cove
 Report a cut only when all of these hold:
 
 - `shrink:` and `reuse:` keep observable behavior identical: errors, stored values, output and edge-case UX. `delete:` and `yagni:` name the behavior that goes.
-- The replacement passes the repo's lint rules and type-check. Read the lint config and neighboring code before proposing a form; when the cut touches types, type-check a scratch file under `$TMPDIR`.
+- The replacement passes the repo's lint rules and type-check. Read the lint config and neighboring code before proposing a form; when the cut touches types, type-check a scratch file under `${TMPDIR:-/tmp}`, outside the repo.
 - It follows the codebase's existing structure and conventions.
 - It saves at least two lines or removes a concept.
 - You can state it without a caveat. A cut you could not confirm stays out of the report.
@@ -56,6 +56,6 @@ After the findings, at most three unnumbered `kept:` lines for code that looks s
 
 With nothing to cut, the whole report is `Lean already. Ship.`
 
-Leave the working tree as you found it: someone else is building in it.
+Leave the checkout as you found it: someone else is building in it. Read other revisions with `git show <sha>:<path>` and keep the checked-out branch, index and stash as they are.
 
 Completion: every changed hunk read, every finding passes every check above, and `git status` matches what it showed when you started.
