@@ -46,9 +46,25 @@ A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` 
 - `scope` is optional: a noun in parentheses naming the affected section — `fix(parser):`.
 - `!` immediately before the colon marks a breaking change (MAJOR) — `feat(api)!:`.
 - Exactly one colon and one space, then the description.
-- `description`: a concise, imperative summary on the same line as the type, **led by substance**. The type already carries the verb, so cut any leading verb that only echoes it (`feat: add…`, `fix: fix…`) or fills space (`give…`, `make…`, `update…`); keep a verb only when it names _how_ the change happens in a way the type can't (`refactor(auth): extract token parser`).
-  - `feat(time-tracking): add shift-derived automatic blocking` → `feat(time-tracking): shift-derived automatic blocking`
-  - `refactor(seeder): give duty-plan departments unique shifts` → `refactor(seeder): unique shifts per duty-plan department`
+- `description`: a concise, imperative summary on the same line as the type, **led by substance**.
+
+**Commit subject verbs:**
+Keep a verb only if it names a specific operation a reviewer would see in the diff (rename, remove, cache, retry, validate, split, deprecate, revert, bump, debounce, ...).
+
+Drop the verb when:
+
+- it's a light verb with little meaning of its own (make, do, handle, carry, use, perform, deal with, ...)
+- it repeats the type prefix (feat → add/implement/introduce/support/...; fix → fix/resolve/correct/...)
+
+Test: delete the verb. If the subject still says the same thing, leave it out.
+
+- ❌ feat(web): carry the search date range as one ISO 8601 interval
+- ✅ feat(web): search date range as ISO 8601 interval
+- ❌ fix(api): handle timeout errors
+- ✅ fix(api): retry on timeout errors
+- ✅ refactor(core): remove legacy date parser   ← "remove" stays: deleting it changes the meaning
+- ❌ refactor(seeder): give duty-plan departments unique shifts
+- ✅ refactor(seeder): unique shifts per duty-plan department
 
 **Body & footers** (only when the change needs them):
 
