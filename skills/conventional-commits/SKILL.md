@@ -66,6 +66,16 @@ Test: delete the verb. If the subject still says the same thing, leave it out.
 - ❌ refactor(seeder): give duty-plan departments unique shifts
 - ✅ refactor(seeder): unique shifts per duty-plan department
 
+**Commit subject articles:**
+Write the description in headline style: no articles (a, an, the) anywhere, least of all as the first word. An article in front of the subject reads as the start of a sentence, not a summary.
+
+Test: delete every "a", "an" and "the". If the subject still says the same thing, leave them out.
+
+- ❌ test(portal): a name is taken across groups
+- ✅ test(portal): name taken across groups
+- ❌ test(portal): a replacing upload sets a new upload time
+- ✅ test(portal): replacing upload sets new upload time
+
 **Body & footers** (only when the change needs them):
 
 - Body: one blank line after the description, then free-form paragraphs.
@@ -105,7 +115,7 @@ The feedback run. Re-read the drafted message against both the spec and the _sta
 - **Format**: matches `<type>[scope][!]: <description>` — lowercase type from the table, one colon + one space.
 - **Type matches reality**: the type describes what the staged diff does — not `feat` for a refactor, not `fix` for a new capability, not `style` for CSS or UI changes.
 - **Atomic**: the staged diff is one logical change; nothing unrelated is bundled in.
-- **Description**: imperative, concise, true to the change, and led by substance — no leading verb that merely echoes the type or fills space.
+- **Description**: imperative, concise, true to the change, and led by substance — no leading verb that merely echoes the type or fills space, and no articles (a, an, the).
 - **Body/footers** (if any): blank-line separated; footer tokens well-formed; any breaking change flagged with `!` or an uppercase `BREAKING CHANGE:` footer.
 - **Authorship**: the attribution footer is exactly the one the Authorship section below asks for, and nothing follows it.
 
