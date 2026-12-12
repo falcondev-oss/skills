@@ -44,7 +44,7 @@ CSS, Tailwind classes, and other visual changes are code, never `style`: use `fe
 
 A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` — the artifact decides the type, overriding what the change itself does (`feat`, `fix`, etc.).
 
-**Subject-line rules:**
+**Subject-line rules:** the **subject** is the whole first line, `<type>[scope][!]: <description>`; the **description** is the part after the colon.
 
 - `type` is required, lowercase, from the table above.
 - `scope` is optional: a noun in parentheses naming the affected section — `fix(parser):`.
@@ -52,7 +52,7 @@ A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` 
 - Exactly one colon and one space, then the description.
 - `description`: a concise, imperative summary on the same line as the type, **led by substance**.
 
-**Commit subject verbs:**
+**Description verbs:**
 Keep a verb only if it names a specific operation a reviewer would see in the diff (rename, remove, cache, retry, validate, split, deprecate, revert, bump, debounce, ...).
 
 Drop the verb when:
@@ -60,7 +60,7 @@ Drop the verb when:
 - it's a light verb with little meaning of its own (make, do, handle, carry, use, perform, deal with, ...)
 - it repeats the type prefix (feat → add/implement/introduce/support/...; fix → fix/resolve/correct/...)
 
-Verb test: delete the verb. If the subject still says the same thing, leave it out.
+Verb test: delete the verb. If the description still says the same thing, leave it out.
 
 - ❌ feat(web): carry the search date range as one ISO 8601 interval
 - ✅ feat(web): search date range as ISO 8601 interval
@@ -70,10 +70,10 @@ Verb test: delete the verb. If the subject still says the same thing, leave it o
 - ❌ refactor(seeder): give duty-plan departments unique shifts
 - ✅ refactor(seeder): unique shifts per duty-plan department
 
-**Commit subject articles:**
-Write the description in headline style: no articles (a, an, the) anywhere, least of all as the first word. An article in front of the subject reads as the start of a sentence, not a summary.
+**Description articles:**
+Write the description in headline style: no articles (a, an, the) anywhere, least of all as the first word. An article in front of the description reads as the start of a sentence, not a summary.
 
-Article test: delete every "a", "an" and "the". If the subject still says the same thing, leave them out.
+Article test: delete every "a", "an" and "the". If the description still says the same thing, leave them out.
 
 - ❌ test(portal): a name is taken across groups
 - ✅ test(portal): name taken across groups
@@ -82,9 +82,9 @@ Article test: delete every "a", "an" and "the". If the subject still says the sa
 
 **Body & footers** (only when the change needs them):
 
-- Body: one blank line after the description, then free-form paragraphs.
+- Body: one blank line after the subject, then free-form paragraphs.
 - Footers: one blank line after the body. Each footer is `Token: value` or `Token #value`. The token replaces spaces with `-` (e.g. `Reviewed-by`, `Refs`), **except** `BREAKING CHANGE`.
-- Breaking change: either `!` in the prefix, or a footer `BREAKING CHANGE: <description>` — the token must be uppercase (`BREAKING-CHANGE` is synonymous).
+- Breaking change: either `!` in the prefix, or a footer `BREAKING CHANGE: <what breaks and how to migrate>` — the token must be uppercase (`BREAKING-CHANGE` is synonymous).
 
 ## Common presets
 
