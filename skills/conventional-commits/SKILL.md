@@ -1,13 +1,13 @@
 ---
 name: conventional-commits
-description: Format commit messages, branch names, PR titles, and issue titles to the Conventional Commits 1.0.0 spec. Use BEFORE running `git commit`, `git checkout -b`/`git branch`, `gh pr create`, `gh issue create` or any similar VCS command; before writing any commit message, branch name, PR title, or issue title; and whenever staging changes to commit or asked to "commit", "make a PR", "open an issue", or "create a branch" — or when another skill needs a spec-compliant commit message.
+description: Format commit messages, branch names, PR titles and issue titles to the Conventional Commits 1.0.0 spec. Use BEFORE naming any commit, branch, PR or issue (with git, but, gh or any VCS CLI), or when another skill needs a spec-compliant commit message.
 ---
 
 # Conventional Commits
 
-Every commit, branch, PR, and issue you name follows the Conventional Commits 1.0.0 spec exactly. Two rules override anything else: each commit is **atomic** (one logical change), and you **verify** the message against the spec and the actual diff before it lands.
+Every commit, branch, PR, and issue you name follows the Conventional Commits 1.0.0 spec exactly, in American English. Two rules override anything else: each commit is **atomic** (one logical change), and you **verify** the message against the spec and the actual diff before it lands.
 
-**Exception — keep tool-generated default messages.** Merges and similar auto-generated commits keep their default message (`Merge branch ...`, `Merge pull request ...`, `Revert ...`), never rewritten into a Conventional Commits subject. Many tools identify and filter these by their default prefix, so the prefix must stay intact.
+Keep tool-generated messages (`Merge branch ...`, `Merge pull request ...`, `Revert ...`) as they are: tools filter on those prefixes.
 
 ## The format
 
@@ -23,8 +23,8 @@ Every commit, branch, PR, and issue you name follows the Conventional Commits 1.
 
 | type        | use for                                                         | SemVer |
 | ----------- | --------------------------------------------------------------- | ------ |
-| `feat`      | a new feature                                                   | MINOR  |
-| `fix`       | a bug fix                                                       | PATCH  |
+| `feat`      | a new feature in system functionality                           | MINOR  |
+| `fix`       | a bug fix in system functionality                               | PATCH  |
 | `docs`      | documentation only                                              | —      |
 | `style`     | whitespace, formatting, semicolons; never CSS or visual changes | —      |
 | `refactor`  | code change that neither fixes a bug nor adds a feature         | —      |
@@ -36,9 +36,11 @@ Every commit, branch, PR, and issue you name follows the Conventional Commits 1.
 | `wayfinder` | a wayfinder map ticket/issue                                    | —      |
 | `spec`      | a spec (e.g. from a wayfinder map via `/to-spec`)               | —      |
 
-CSS, Tailwind classes, and other visual changes are code, never `style`: use `feat` for a new look, `fix` for a visual bug, and `refactor` for restructured styles with no visible change.
+### Choosing the type
 
 `feat` and `fix` are for system functionality: behavior that users of the system or its consumers see. A change to codebase internals takes the type of the area it touches, even when it adds or repairs something there: a new dev script or lint rule is `chore`, a broken bundler config is `build`, a failing pipeline is `ci`, a flaky test is `test`.
+
+CSS, Tailwind classes, and other visual changes are code, never `style`: use `feat` for a new look, `fix` for a visual bug, and `refactor` for restructured styles with no visible change.
 
 A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` — the artifact decides the type, overriding what the change itself does (`feat`, `fix`, etc.).
 
@@ -58,7 +60,7 @@ Drop the verb when:
 - it's a light verb with little meaning of its own (make, do, handle, carry, use, perform, deal with, ...)
 - it repeats the type prefix (feat → add/implement/introduce/support/...; fix → fix/resolve/correct/...)
 
-Test: delete the verb. If the subject still says the same thing, leave it out.
+Verb test: delete the verb. If the subject still says the same thing, leave it out.
 
 - ❌ feat(web): carry the search date range as one ISO 8601 interval
 - ✅ feat(web): search date range as ISO 8601 interval
@@ -71,7 +73,7 @@ Test: delete the verb. If the subject still says the same thing, leave it out.
 **Commit subject articles:**
 Write the description in headline style: no articles (a, an, the) anywhere, least of all as the first word. An article in front of the subject reads as the start of a sentence, not a summary.
 
-Test: delete every "a", "an" and "the". If the subject still says the same thing, leave them out.
+Article test: delete every "a", "an" and "the". If the subject still says the same thing, leave them out.
 
 - ❌ test(portal): a name is taken across groups
 - ✅ test(portal): name taken across groups
@@ -83,10 +85,6 @@ Test: delete every "a", "an" and "the". If the subject still says the same thing
 - Body: one blank line after the description, then free-form paragraphs.
 - Footers: one blank line after the body. Each footer is `Token: value` or `Token #value`. The token replaces spaces with `-` (e.g. `Reviewed-by`, `Refs`), **except** `BREAKING CHANGE`.
 - Breaking change: either `!` in the prefix, or a footer `BREAKING CHANGE: <description>` — the token must be uppercase (`BREAKING-CHANGE` is synonymous).
-
-**Language:**
-
-- Always use american english.
 
 ## Common presets
 
@@ -100,26 +98,28 @@ A preset applies only when the staged diff is genuinely just that change; if any
 
 ## Making a commit
 
-1. **Survey the whole diff.** Run `git status` and `git diff` (staged and unstaged). Understand every hunk before writing anything.
+Use the VCS tool the session works with (`git`, `but`, ...); its skill covers the staging and commit mechanics.
 
-2. **Split into atomic commits.** Group the hunks so each planned commit is a _single_ type + scope + intent. A diff that mixes features, fixes, refactors, or unrelated scopes is **not** atomic — plan one commit per unit. Done when every hunk is assigned to exactly one planned commit and each planned commit is one type/scope/intent.
+1. **Survey the whole diff**, staged and unstaged. Done when you can name each hunk's intent in one phrase.
 
-3. **Stage and draft, one commit at a time.** Stage only that commit's hunks (`git add <paths>`, or `git add -p` for partial files), then draft its message in the format above.
+2. **Split into atomic commits.** Group the hunks by intent so each planned commit is a _single_ type + scope + intent. A diff that mixes features, fixes, refactors, or unrelated scopes is **not** atomic — plan one commit per unit. Done when every hunk is assigned to exactly one planned commit and each planned commit is one type/scope/intent.
 
-4. **Verify** (below) before committing. Do not run `git commit` until every check passes.
+3. **Select and draft, one commit at a time.** Select only that commit's hunks, then draft its message in the format above.
+
+4. **Verify** (below) before committing. Commit only once every check passes.
 
 5. **Commit** with the verified message, then return to step 3 for the next planned commit.
 
 ## Verify
 
-The feedback run. Re-read the drafted message against both the spec and the _staged_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again.
+The feedback run. Re-read the drafted message against both the spec and the _selected_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again.
 
 - **Format**: matches `<type>[scope][!]: <description>` — lowercase type from the table, one colon + one space.
-- **Type matches reality**: the type describes what the staged diff does — not `feat` for a refactor, not `fix` for a new capability, `feat`/`fix` only for system functionality, not `style` for CSS or UI changes.
-- **Atomic**: the staged diff is one logical change; nothing unrelated is bundled in.
-- **Description**: imperative, concise, true to the change, and led by substance — no leading verb that merely echoes the type or fills space, and no articles (a, an, the).
+- **Type**: the type describes what the selected diff does, per _Choosing the type_.
+- **Atomic**: the selected diff is one logical change; nothing unrelated is bundled in.
+- **Description**: imperative, concise, true to the change, and passes the verb test and the article test.
 - **Body/footers** (if any): blank-line separated; footer tokens well-formed; any breaking change flagged with `!` or an uppercase `BREAKING CHANGE:` footer.
-- **Authorship**: the attribution footer is exactly the one the Authorship section below asks for, and nothing follows it.
+- **Authorship**: matches the Authorship section below.
 
 ## Branches, PRs, and issues
 
@@ -131,11 +131,11 @@ The same `type` vocabulary and the subject-line rules apply, and each is verifie
 
 ## Authorship
 
-Add exactly the attribution footer the harness or user instructions specify.
+Add exactly the attribution footer the harness or user instructions specify, as the last line of the message.
 
-### Commit-message formatting
+## Multi-line messages
 
-When committing from a shell, pass each paragraph as a separate `-m` argument. Ordinary quoted `\n` remains literal text.
+When committing from a shell, pass each paragraph as a separate `-m` argument; `git commit` and `but commit` both join them with blank lines. Ordinary quoted `\n` remains literal text.
 
 ```sh
 git commit \
