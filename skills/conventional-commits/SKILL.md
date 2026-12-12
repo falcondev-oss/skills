@@ -7,7 +7,7 @@ description: Format commit messages, branch names, PR titles and issue titles to
 
 Every commit, branch, PR, and issue you name follows the Conventional Commits 1.0.0 spec exactly, in American English. Two rules override anything else: each commit is **atomic** (one logical change), and you **verify** the message against the spec and the actual diff before it lands.
 
-Keep the subject of tool-generated messages (`Merge branch ...`, `Merge pull request ...`, `Revert ...`) exactly as the tool wrote it: tools filter on those prefixes.
+Keep the subject of tool-generated messages (`Merge branch ...`, `Merge pull request ...`, `Revert ...`) exactly as the tool wrote it: tools filter on those prefixes. The message still gets the attribution footer (see _Authorship_).
 
 ## The format
 
@@ -49,10 +49,10 @@ A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` 
 **Subject-line rules:** the **subject** is the whole first line, `<type>[scope][!]: <description>`; the **description** is the part after the colon.
 
 - `type` is required, lowercase, from the table above.
-- `scope` is optional: a noun in parentheses naming the affected area — `fix(parser):`. Omit it when the change spans several areas.
+- `scope` is optional: a noun in parentheses naming the folder or package the change touches — `fix(api):`, `feat(web):`. Omit it when the change spans several of them.
 - `!` immediately before the colon marks a breaking change (MAJOR) — `feat(api)!:`.
 - After type, scope and `!`: one colon and one space, then the description. Colons inside the description are fine (`db:reset`).
-- `description`: a concise headline, **led by substance**: a noun phrase, a short statement (a new test states the behavior it checks), or an imperative verb that passes the verb test.
+- `description`: a concise headline, **led by substance**: a noun phrase, a short statement (a new test states the behavior it checks), or an imperative verb that passes the verb test. A `fix` description names the solution (`fix(api): retry on timeout errors`). Where the bug says more than the solution, name the bug in past tense, so it cannot read as the new behavior (`fix(web): pay button overlapped footer on mobile`).
 
 **Description verbs:**
 Verb test: delete the verb. If the description still says the same thing, leave it out, and rephrase the rest as a noun phrase where it no longer reads (`switch retry test to fake timers` → `fake timers in retry test`).
@@ -109,7 +109,7 @@ Use the VCS tool the session works with (`git`, `but`, ...); its skill covers th
 
 ## Verify
 
-The feedback run. Re-read the drafted message against both the spec and the _selected_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again.
+The feedback run. Re-read the drafted message against both the spec and the _selected_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again. A tool-generated message (see the top of this skill) is checked only for Body/footers and Authorship.
 
 - **Format**: matches `<type>[scope][!]: <description>` — lowercase type from the table, one colon + one space after it.
 - **Type**: the type describes what the selected diff does, per _Choosing the type_.
@@ -124,7 +124,7 @@ The same `type` vocabulary applies, and each is verified the same way:
 
 - **Branch**: `<type>/<kebab-case-summary>`, with no scope or `!`; the summary passes the verb test and the article test — `feat/user-export`, `fix/parser-crash`.
 - **PR title**: an exact Conventional Commits subject line (`<type>[scope][!]: <description>`), because it becomes the squash-merge commit.
-- **Issue title**: `<type>[scope]: <description>`. For a bug, the description names the bug (`fix(auth): login button unresponsive in Safari`); otherwise it names the desired change.
+- **Issue title**: `<type>[scope]: <description>`. For a bug, the description names the bug in present tense, as it still exists (`fix(web): login button unresponsive in Safari`); otherwise it names the desired change.
 
 ## Authorship
 
