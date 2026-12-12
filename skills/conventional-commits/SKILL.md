@@ -38,6 +38,8 @@ Every commit, branch, PR, and issue you name follows the Conventional Commits 1.
 
 CSS, Tailwind classes, and other visual changes are code, never `style`: use `feat` for a new look, `fix` for a visual bug, and `refactor` for restructured styles with no visible change.
 
+`feat` and `fix` are for system functionality: behavior that users of the system or its consumers see. A change to codebase internals takes the type of the area it touches, even when it adds or repairs something there: a new dev script or lint rule is `chore`, a broken bundler config is `build`, a failing pipeline is `ci`, a flaky test is `test`.
+
 A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` — the artifact decides the type, overriding what the change itself does (`feat`, `fix`, etc.).
 
 **Subject-line rules:**
@@ -113,7 +115,7 @@ A preset applies only when the staged diff is genuinely just that change; if any
 The feedback run. Re-read the drafted message against both the spec and the _staged_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again.
 
 - **Format**: matches `<type>[scope][!]: <description>` — lowercase type from the table, one colon + one space.
-- **Type matches reality**: the type describes what the staged diff does — not `feat` for a refactor, not `fix` for a new capability, not `style` for CSS or UI changes.
+- **Type matches reality**: the type describes what the staged diff does — not `feat` for a refactor, not `fix` for a new capability, `feat`/`fix` only for system functionality, not `style` for CSS or UI changes.
 - **Atomic**: the staged diff is one logical change; nothing unrelated is bundled in.
 - **Description**: imperative, concise, true to the change, and led by substance — no leading verb that merely echoes the type or fills space, and no articles (a, an, the).
 - **Body/footers** (if any): blank-line separated; footer tokens well-formed; any breaking change flagged with `!` or an uppercase `BREAKING CHANGE:` footer.
