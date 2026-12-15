@@ -44,6 +44,8 @@ A removed or changed behavior that users see is `feat`; when it breaks consumers
 
 CSS, Tailwind classes, and other visual changes are code, never `style`: use `feat` for a new look, `fix` for a visual bug, and `refactor` for restructured styles with no visible change.
 
+Code comments are documentation: adding, rewording or removing them is `docs`, even inside a source file.
+
 A wayfinder map ticket/issue is always `wayfinder`, and a spec is always `spec` — the artifact decides the type, overriding what the change itself does (`feat`, `fix`, etc.).
 
 **Subject-line rules:** the **subject** is the whole first line, `<type>[scope][!]: <description>`; the **description** is the part after the colon.
@@ -112,7 +114,7 @@ Use the VCS tool the session works with (`git`, `but`, ...); its skill covers th
 The feedback run. Re-read the drafted message against both the spec and the _selected_ diff. Every item must pass; if one fails, revise the message (or re-split the commit) and run the checklist again. A tool-generated message (see the top of this skill) is checked only for Body/footers and Authorship.
 
 - **Format**: matches `<type>[scope][!]: <description>` — lowercase type from the table, one colon + one space after it.
-- **Type**: the type describes what the selected diff does, per _Choosing the type_.
+- **Type**: before the commit command, write one line: `<what the selected diff does, in plain words> → <type>, per <table row or rule>`. Name the diff's effect first; a type chosen before that line is a guess.
 - **Atomic**: the selected diff is one logical change; nothing unrelated is bundled in.
 - **Description**: a concise headline, true to the change, that passes the verb test and the article test.
 - **Body/footers** (if any): a blank line before the body and before the footer block; all footers in that one block; footer tokens well-formed; any breaking change flagged with `!` and a `BREAKING-CHANGE:` footer.
