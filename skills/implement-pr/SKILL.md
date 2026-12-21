@@ -13,7 +13,7 @@ Assign any linked ticket to yourself (or mark it in progress) and run `git fetch
 
 ## 2. Implement
 
-Implement the requested changes. For visual or interactive work, verify the affected states in a browser, simulator, or emulator and capture evidence for the PR.
+Implement the requested changes. If the change touches a UI surface or a user flow, verify every affected state in a browser, simulator, or emulator. Capture a screenshot of each changed state and a video of each changed flow, interaction, or animation. The PR needs this media (see `$file-pr`). After a review or CI fix that changes the UI, capture again.
 
 ## 3. Verify
 
@@ -32,6 +32,6 @@ Treat findings as hypotheses: verify each against the code and requirements, fix
 
 ## 5. File and babysit the PR
 
-Push the branch, open the PR with `$file-pr`, and monitor it with `$babysit-pr` until required CI and review automation are green. Re-verify anything a review fix touches. Finish when merge-ready (or externally blocked) and print the PR URL.
+Push the branch, open the PR with `$file-pr`, and monitor it with `$babysit-pr` until required CI and review automation are green. Re-verify anything a review fix touches. Before you finish, confirm the PR body shows the screenshots and videos of every UI change. Finish when merge-ready (or externally blocked) and print the PR URL.
 
 **Full send.** Only when triggered with "full send", squash-merge the PR once all checks (required or not) are green, no review thread is unresolved or requesting changes, and every review finding has a verdict. If merging is blocked (branch protection, merge queue, missing approval), report why and leave it open.

@@ -51,8 +51,8 @@ Use the applicable sections from this body structure in this exact order. Replac
 
 ## ✅ Verification
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Before:** <output/failing test run; omit for UI-only changes>
+  **After:** <screenshot/video/output/passing test run>
 
 ## 🔍 Reviews
 
@@ -204,9 +204,18 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works. Show a before and after.
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual. Always inline images instead of linking to them.
-
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+
+### UI media is required
+
+A PR that changes a UI surface or a user flow must show it. This covers components, styles, layout, copy users see, responsive behavior, animation, interaction states, and any flow a user steps through. Test output does not replace media.
+
+- **Screenshots:** one for every changed state after the change (empty, loading, error, hover, mobile and desktop widths when the layout changes).
+- **Video:** a screen recording for every changed flow, interaction, or animation. A static screenshot cannot show these.
+
+Before media is not needed. Upload every file with `$shareflare`. Inline images as `![<state>](<url>)`. Put each video URL on its own line as a link with a short label.
+
+If you cannot capture the media, do not file the PR. Tell the user what blocks the capture.
 
 ## Merge danger
 
