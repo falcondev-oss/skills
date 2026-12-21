@@ -5,7 +5,7 @@ description: Run each review or subagent dispatch on a council of models from th
 
 # Council
 
-The council replaces one subagent with one delegate per member. The task, its brief and the way you handle the result stay as the calling skill describes them (for example the reviews in `$implement-pr` step 5).
+The council replaces one subagent with one delegate per member. The task, its brief and the way you handle the result stay as the calling skill describes them (for example the reviews in `$implement-pr`).
 
 ## Members
 
